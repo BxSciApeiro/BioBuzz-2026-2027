@@ -37,6 +37,8 @@ public class pShooter implements Mechanism {
         double rotationalVelocity = (Math.sqrt(Math.pow(voy,2)+Math.pow(vox, 2)))/radius; //theta/s
 
         tps = new AngularVelocity(rotationalVelocity, Units.RadiansPerSecond);
+
+
     }
     /**
      * Shoots Pollen Shooter
