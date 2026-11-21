@@ -5,7 +5,6 @@ import static java.lang.Math.atan2;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
-import dev.nextftc.robot.Telemetry;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -59,29 +58,19 @@ public class teleOp extends NextOpMode {
         gp2.a().toggleOnTrue(robot.slapdown.GoUp());
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
 
-        gp2.dpadLeft().whileTrue(robot.getRGB().turnGreenOn());
-        gp2.dpadLeft().onFalse(robot.getRGB().turnGreenOff());
 
-        gp2.dpadRight().whileTrue(robot.getRGB().turnRedOn());
-        gp2.dpadRight().onFalse(robot.getRGB().turnRedOff());
-
-        gp2.dpadUp().whileTrue(robot.getRGB().turnYellowOn());
-        gp2.dpadUp().onFalse(robot.getRGB().turnYellowOff());
-
-
-        DrivePowers drivePower = new DrivePowers(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        ManualDrive.headingLock(
-                robot.pedro.follower(),
-                (Controller) Constants.foresightConfig.headingFeedback,
-                drivePower,
-                robot.autoAlign(robot.pedro.follower().pose().y(), robot.pedro.follower().pose().x())
-        );
+//        DrivePowers drivePower = new DrivePowers(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+//        ManualDrive.headingLock(
+//                robot.pedro.follower(),
+//                (Controller) Constants.foresightConfig.headingFeedback,
+//                drivePower,
+//                robot.autoAlign(robot.pedro.follower().pose().y(), robot.pedro.follower().pose().x())
+//        );
     }
 
     @Override
     public void periodic() {
-        robot.COLORGroup.Display();
-        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
-        Telemetry.update();
+//        robot.COLORGroup.Display();
+//        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }
 }

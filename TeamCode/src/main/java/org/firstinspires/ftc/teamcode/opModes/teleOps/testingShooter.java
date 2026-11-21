@@ -8,7 +8,6 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstan
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.target;
 import com.bylazar.telemetry.TelemetryManager;
 import org.firstinspires.ftc.teamcode.robot;
-import dev.nextftc.robot.Telemetry;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -40,7 +39,5 @@ public class testingShooter extends NextOpMode {
         panelsT.addData("shooter vel, ", robot.pShooter.getEncoderVel());
         panelsT.addData("target", target);
         panelsT.update();
-        Telemetry.log("RUNNING");
-        Telemetry.update();
     }
 }

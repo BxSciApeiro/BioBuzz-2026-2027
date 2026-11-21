@@ -16,7 +16,6 @@ import com.bylazar.telemetry.TelemetryManager;
 
 import org.firstinspires.ftc.teamcode.robot;
 
-import dev.nextftc.robot.Telemetry;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
@@ -45,7 +44,6 @@ public class testingAShooter extends NextOpMode {
         panelsT.addData("shooter vel, ", robot.aShooter.getEncoderVel());
         panelsT.addData("target", target);
         panelsT.update();
-        Telemetry.log("RUNNING");
-        Telemetry.update();
+
     }
 }

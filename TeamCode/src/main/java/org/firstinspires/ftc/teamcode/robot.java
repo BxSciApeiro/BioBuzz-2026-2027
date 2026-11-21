@@ -16,7 +16,6 @@ import org.firstinspires.ftc.teamcode.subsystems.transfer;
 
 import java.util.Set;
 
-import dev.nextftc.hardware.RobotController;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
 import dev.nextftc.v2.pedro.PedroMechanism;
@@ -29,16 +28,9 @@ public class robot implements NextRobot {
     public transfer transfer = new transfer();
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public colorSensor colorSensor = new colorSensor();
-    public RGB RGB;
     public aShooter aShooter = new aShooter();
     public limeLightPlsWork limeLight = new limeLightPlsWork();
 
-    public RGB getRGB() {
-        if (RGB == null) {
-            RGB = new RGB(RobotController.hardwareMap());
-        }
-        return RGB;
-    }
     public SITGroup SITGroup = new SITGroup(intake, pShooter, transfer, slapdown);
 
     public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
@@ -67,8 +59,6 @@ public class robot implements NextRobot {
         return radians;
     }
 
-
-    @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
         return Set.of(pShooter, aShooter, intake, transfer, slapdown, COLORGroup, SITGroup, limeLight);

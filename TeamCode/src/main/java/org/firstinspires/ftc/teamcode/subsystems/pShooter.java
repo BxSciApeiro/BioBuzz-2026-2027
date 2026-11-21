@@ -9,12 +9,10 @@ import java.util.TreeMap;
 import dev.nextftc.control.util.InterpolatingMap;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.robot.Telemetry;
-import dev.nextftc.robot.opmode.NextTeleop;
+import dev.nextftc.telemetry.Telemetry;
 import dev.nextftc.units.Units;
 import dev.nextftc.units.measuretypes.AngularVelocity;
 
-@NextTeleop
 public class pShooter implements Mechanism {
     public NextMotor pollenShooter = new NextMotor("pollenShooter", anglePerCount);
 
