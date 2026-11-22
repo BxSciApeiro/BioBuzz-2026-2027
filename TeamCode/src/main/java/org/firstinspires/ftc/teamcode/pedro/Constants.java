@@ -78,7 +78,8 @@ public class Constants {
 
         );
     }
-    public static double rotation;
+    public static double xTarget;
+    public static double yTarget;
 
 
 }

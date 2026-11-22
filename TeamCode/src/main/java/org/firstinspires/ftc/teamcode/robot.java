@@ -31,7 +31,7 @@ public class robot implements NextRobot {
     public aShooter aShooter = new aShooter();
     public limeLightPlsWork limeLight = new limeLightPlsWork();
 
-    public SITGroup SITGroup = new SITGroup(intake, pShooter, transfer, slapdown);
+    public SITGroup SITGroup = new SITGroup(intake, pShooter, transfer, slapdown, pedro);
 
     public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
     /**
@@ -39,24 +39,18 @@ public class robot implements NextRobot {
      * @return {@link Set<Mechanism>} with all the subsystems on our bot
      */
 
-    public double autoAlign(double y, double x){
-        double yPos = y, xPos = x;
-        double xTarget = 0.0, yTarget = 0.0;
+    public enum ALLIANCE {
+        RED,
+        BLUE
+    }
 
-        if (yPos > 70.8){
-            yTarget = 84.8;
-        }else {
-            yTarget = 56.8;
+    public static ALLIANCE alliance;
+
+    public static ALLIANCE getAlliance() {
+        if (alliance == null) {
+            alliance = ALLIANCE.BLUE;
         }
-        if (xPos > 70.8){
-            xTarget = 84.8;
-        } else {
-            xTarget = 57.8;
-        }
-        double xDiff = xPos - xTarget;
-        double yDiff = yPos - yTarget;
-        double radians = Math.atan2(yDiff, xDiff);
-        return radians;
+        return alliance;
     }
 
     @Override

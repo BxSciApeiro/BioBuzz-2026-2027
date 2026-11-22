@@ -59,17 +59,17 @@ public class teleOp extends NextOpMode {
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
 
 
-//        DrivePowers drivePower = new DrivePowers(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-//        ManualDrive.headingLock(
-//                robot.pedro.follower(),
-//                (Controller) Constants.foresightConfig.headingFeedback,
-//                drivePower,
-//                robot.autoAlign(robot.pedro.follower().pose().y(), robot.pedro.follower().pose().x())
-//        );
     }
 
     @Override
     public void periodic() {
+        DrivePowers drivePower = new DrivePowers(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        ManualDrive.headingLock(
+                robot.pedro.follower(),
+                (Controller) Constants.foresightConfig.headingFeedback,
+                drivePower,
+                robot.SITGroup.autoAlign(robot.pedro.follower().pose().y(), robot.pedro.follower().pose().x(), org.firstinspires.ftc.teamcode.robot.ALLIANCE.BLUE)
+        );
 //        robot.COLORGroup.Display();
 //        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }

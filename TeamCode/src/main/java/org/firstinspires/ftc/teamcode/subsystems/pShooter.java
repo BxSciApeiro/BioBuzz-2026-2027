@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.*;
 import com.pedropathing.ivy.Command;
 
@@ -84,12 +85,11 @@ public class pShooter implements Mechanism {
 //        pollenShooter.getVelocityConstants().setKP(pollenP);
 //        pollenShooter.getVelocityConstants().setKD(pollenD);
         pollenShooter.update();
-
+        (instant(() -> setVelocity(target))).schedule();
         //Here I should make interpolate RPM constantly feed into a double
         // then, make the gamepad an instant
 //        Telemetry.log("Interpolated RPM w distance 10, should ouput -25", interpolateRPM(10));
 //        Telemetry.log("Interpolated TOF w distance 10, should ouput 24.85", interpolateTOF(10));
-
     }
 
     public double interpolateRPM(double distance) {
