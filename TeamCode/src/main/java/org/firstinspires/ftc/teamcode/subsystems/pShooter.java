@@ -1,16 +1,9 @@
 package org.firstinspires.ftc.teamcode.subsystems;
-
-import static com.pedropathing.ivy.commands.Commands.instant;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.*;
 import com.pedropathing.ivy.Command;
-
-import java.util.Map;
-import java.util.TreeMap;
-
 import dev.nextftc.control.util.InterpolatingMap;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.telemetry.Telemetry;
 import dev.nextftc.units.Units;
 import dev.nextftc.units.measuretypes.AngularVelocity;
 
@@ -25,18 +18,6 @@ public class pShooter implements Mechanism {
         nectarShooter.getVelocityConstants().withV(nectarkV);
     }
 
-    /**
-     * Calculates ticks per second (probably calculates power)
-     * @param distance
-     */
-    public void calculatePower(double distance) {
-        double voy = Math.sqrt(2*g*h); //inches/s
-        double vox = (distance*g)/(Math.sqrt(2*g*h)); // inches /s
-
-        double rotationalVelocity = (Math.sqrt(Math.pow(voy,2)+Math.pow(vox, 2)))/radius; //theta/s
-
-        tps = new AngularVelocity(rotationalVelocity, Units.RadiansPerSecond);
-    }
     /**
      * Shoots Pollen Shooter
      * @return shooting command
@@ -80,16 +61,8 @@ public class pShooter implements Mechanism {
 
     @Override
     public void periodic() {
-        //7150 target
-//        pollenShooter.getVelocityConstants().setKV(pollenkV);
-//        pollenShooter.getVelocityConstants().setKP(pollenP);
-//        pollenShooter.getVelocityConstants().setKD(pollenD);
         pollenShooter.update();
         (instant(() -> setVelocity(target))).schedule();
-        //Here I should make interpolate RPM constantly feed into a double
-        // then, make the gamepad an instant
-//        Telemetry.log("Interpolated RPM w distance 10, should ouput -25", interpolateRPM(10));
-//        Telemetry.log("Interpolated TOF w distance 10, should ouput 24.85", interpolateTOF(10));
     }
 
     public double interpolateRPM(double distance) {
@@ -97,7 +70,19 @@ public class pShooter implements Mechanism {
         RPMinterpolator.put(0.0, 100.0);
         RPMinterpolator.put(4.0, 50.0);
         RPMinterpolator.put(11.0, 10.0);
-        return RPMinterpolator.get(distance);
+        if (distance < 5) { // Smallest key here
+            // Use the slope of the bottom two points to create a line
+            // m = (y2-y1)/(x2-x1)
+            // y - y1 = m(x-x1)
+            // y = m(distance-x1) + y1
+            // return y
+            return 0;
+        } else if (distance > 40) {//highest key here
+            // Same thing but with the top two points
+            return 0;
+        } else {
+            return RPMinterpolator.get(distance);
+        }
     }
 
     public double interpolateTOF(double distance) {
@@ -105,7 +90,18 @@ public class pShooter implements Mechanism {
         TOFInterpolator.put(0.0, 0.1);
         TOFInterpolator.put(4.0, 10.0);
         TOFInterpolator.put(11.0, 100.0);
-        return TOFInterpolator.get(distance);
-    }
+        if (distance < 5) { // Smallest key here
+            // Use the slope of the bottom two points to create a line
+            // m = (y2-y1)/(x2-x1)
+            // y - y1 = m(x-x1)
+            // y = m(distance-x1) + y1
+            // return y
+            return 0;
+        } else if (distance > 40) {//highest key here
+            // Same thing but with the top two points
+            return 0;
+        } else {
+            return TOFInterpolator.get(distance);
+        }    }
 
 }

@@ -119,8 +119,16 @@ public class SITGroup implements Mechanism {
 
     @Override
     public void periodic() {
-        double distance = Math.sqrt((Math.pow(getXDiff(), 2))-(Math.pow(getYDiff(),2)));
-        target = pshooter.interpolateRPM(distance);
-        setGoal(pedro.follower().pose().y(), robot.getAlliance(), pshooter.interpolateTOF(distance));
+
+        // Requires data from interpolation to work
+        // Essentially, we get the distance to the goal, then pass that into interpolateRPM
+        // which will output the rpm required at that distance and feed it into target
+        // rememeber, shooter will be constantly shooting at rpm target
+        // We also set the goal using where we are on the field (very smart Daniel!),
+        // the alliance (using an enum), and the TOF, which is again interpolated
+        // The TOF here is required for shooting on the move (SOTM)
+//        double distance = Math.sqrt((Math.pow(getXDiff(), 2))-(Math.pow(getYDiff(),2)));
+//        target = pshooter.interpolateRPM(distance);
+//        setGoal(pedro.follower().pose().y(), robot.getAlliance(), pshooter.interpolateTOF(distance));
     }
 }
