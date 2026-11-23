@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import dev.nextftc.hardware.sensors.NextColorDistanceSensor;
 import dev.nextftc.hardware.sensors.colors.NextColor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.robot.Telemetry;
+import dev.nextftc.telemetry.Telemetry;
 
 public class colorSensor implements Mechanism {
     NextColorDistanceSensor colorSensor = new NextColorDistanceSensor("colorSensor");

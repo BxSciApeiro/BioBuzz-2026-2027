@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
-import static com.pedropathing.ivy.commands.Commands.instant;
-import static java.lang.Math.atan2;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
@@ -13,7 +11,6 @@ import dev.nextftc.robot.triggers.Trigger;
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
-import com.pedropathing.ivy.Command;
 
 @SuppressWarnings("Class 'teleop' is never used")
 @NextTeleop(name = "test")

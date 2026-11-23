@@ -1,10 +1,6 @@
 package org.firstinspires.ftc.teamcode;
-
-import androidx.annotation.NonNull;
-
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.COLORGroup;
-import org.firstinspires.ftc.teamcode.subsystems.RGB;
 import org.firstinspires.ftc.teamcode.subsystems.SITGroup;
 import org.firstinspires.ftc.teamcode.subsystems.aShooter;
 import org.firstinspires.ftc.teamcode.subsystems.colorSensor;

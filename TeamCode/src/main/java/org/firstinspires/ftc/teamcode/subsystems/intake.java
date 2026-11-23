@@ -7,11 +7,9 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constants.IntakeConstant
 
 import com.pedropathing.ivy.Command;
 
-import dev.nextftc.hardware.RobotController;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.robot.opmode.NextTeleop;
-@NextTeleop
+
 public class intake implements Mechanism {
     private final NextMotor intakeMotor = new NextMotor("intake");
 
