@@ -5,7 +5,7 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.target;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 import com.bylazar.telemetry.TelemetryManager;
 import org.firstinspires.ftc.teamcode.robot;
 import dev.nextftc.robot.opmode.NextOpMode;
@@ -32,12 +32,12 @@ public class testingShooter extends NextOpMode {
 
     @Override
     public void periodic() {
-        (instant(() -> robot.pShooter.setVelocity(target))).schedule();
+        (instant(() -> robot.pShooter.setVelocity(pShooterTarget))).schedule();
         robot.pShooter.setKp(pollenP);
         robot.pShooter.setKd(pollenD);
         robot.pShooter.setKv(pollenkV);
         panelsT.addData("shooter vel, ", robot.pShooter.getEncoderVel());
-        panelsT.addData("target", target);
+        panelsT.addData("target", pShooterTarget);
         panelsT.update();
     }
 }

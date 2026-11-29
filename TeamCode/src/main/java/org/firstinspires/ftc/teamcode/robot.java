@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode;
+
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.subsystems.COLORGroup;
 import org.firstinspires.ftc.teamcode.subsystems.SITGroup;
@@ -14,6 +15,7 @@ import java.util.Set;
 
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
+import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.v2.pedro.PedroMechanism;
 
 public class robot implements NextRobot {
@@ -26,8 +28,15 @@ public class robot implements NextRobot {
     public colorSensor colorSensor = new colorSensor();
     public aShooter aShooter = new aShooter();
     public limeLightPlsWork limeLight = new limeLightPlsWork();
+    public CommandGamepad gamepad;
 
-    public SITGroup SITGroup = new SITGroup(intake, pShooter, transfer, slapdown, pedro);
+
+    // This might throw bc of null stuff..
+    public void setGamepad(CommandGamepad opModeGamepad) {
+        gamepad = opModeGamepad;
+    }
+
+    public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, transfer, slapdown, pedro, gamepad);
 
     public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
     /**
@@ -40,7 +49,19 @@ public class robot implements NextRobot {
         BLUE
     }
 
+    public enum PSSTATE {
+        PRIMEDP,
+        UNPRIMED;
+    }
+    public enum ASSTATE {
+        PRIMEDP,
+        PRIMEDN,
+        UNPRIMED;
+    }
+
     public static ALLIANCE alliance;
+    public static PSSTATE psstate = PSSTATE.UNPRIMED;
+    public static ASSTATE asstate = ASSTATE.UNPRIMED;
 
     public static ALLIANCE getAlliance() {
         if (alliance == null) {
@@ -52,6 +73,11 @@ public class robot implements NextRobot {
     @Override
     public Set<Mechanism> getMechanisms() {
         return Set.of(pShooter, aShooter, intake, transfer, slapdown, COLORGroup, SITGroup, limeLight);
+    }
+
+    @Override
+    public void periodic() {
+
     }
 
 }

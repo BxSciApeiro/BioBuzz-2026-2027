@@ -18,9 +18,8 @@ public class shooterConstant {
     public static double pollenD = 0.00001;
     public static double nectarP;
     public static double nectarD;
-    public static double target;
+    public static double pShooterTarget;
+    public static double aShooterTarget;
     public static double nectarTarget;
-    public static AngularVelocity tps = new AngularVelocity(target, Units.RadiansPerSecond);
-    public static AngularVelocity nectarTPS = new AngularVelocity(nectarTarget, Units.RadiansPerSecond);
 
 }

@@ -2,15 +2,11 @@ package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
 import static com.bylazar.telemetry.PanelsTelemetry.INSTANCE;
 import static com.pedropathing.ivy.commands.Commands.instant;
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.gamepad1;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarTarget;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.target;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 
 import com.bylazar.telemetry.TelemetryManager;
 
@@ -42,7 +38,7 @@ public class testingAShooter extends NextOpMode {
         robot.aShooter.setKd(nectarD);
         robot.aShooter.setKv(nectarkV);
         panelsT.addData("shooter vel, ", robot.aShooter.getEncoderVel());
-        panelsT.addData("target", target);
+        panelsT.addData("target", pShooterTarget);
         panelsT.update();
 
     }

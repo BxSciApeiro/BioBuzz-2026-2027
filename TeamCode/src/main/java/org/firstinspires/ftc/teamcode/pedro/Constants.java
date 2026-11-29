@@ -80,6 +80,8 @@ public class Constants {
     }
     public static double xTarget;
     public static double yTarget;
+    public static double stationaryXTarget;
+    public static double stationaryYTarget;
 
 
 }

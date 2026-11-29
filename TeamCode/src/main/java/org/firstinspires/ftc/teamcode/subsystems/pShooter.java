@@ -5,6 +5,10 @@ import dev.nextftc.control.util.InterpolatingMap;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.units.Units;
+import static org.firstinspires.ftc.teamcode.robot.psstate;
+
+import org.firstinspires.ftc.teamcode.robot;
+
 import dev.nextftc.units.measuretypes.AngularVelocity;
 
 public class pShooter implements Mechanism {
@@ -23,7 +27,7 @@ public class pShooter implements Mechanism {
      * @return shooting command
      */
     public Command shoot() {
-        return instant(() -> pollenShooter.setVelocitySetpoint(tps));
+        return instant(() -> psstate = robot.PSSTATE.PRIMEDP);
     }
 
     /**
@@ -31,7 +35,7 @@ public class pShooter implements Mechanism {
      * @return stops Shooter command
      */
     public Command stop() {
-        return instant(() -> pollenShooter.setVelocitySetpoint(offVelocity));
+        return instant(() -> psstate = robot.PSSTATE.UNPRIMED);
     }
 
     public void setVelocity(double vel) {
@@ -62,7 +66,6 @@ public class pShooter implements Mechanism {
     @Override
     public void periodic() {
         pollenShooter.update();
-        (instant(() -> setVelocity(target))).schedule();
     }
 
     public double interpolateRPM(double distance) {

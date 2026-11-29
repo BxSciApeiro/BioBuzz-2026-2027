@@ -29,12 +29,6 @@ public class teleOp extends NextOpMode {
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
 
-        //// Intake mechanism gamepad Bindings
-        gp1.leftTrigger().isBetween(0.70, 1).toggleOnTrue(robot.intake.runIntake());
-        gp1.rightTrigger().isBetween(0.70, 1).toggleOnTrue(robot.intake.runBackwards());
-        gp1.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(robot.intake.stopIntake());
-        gp1.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(robot.intake.stopIntake());
-
         //// Shooting mechanism gamepad Bindings
         gp2.dpadLeft().toggleOnTrue(robot.aShooter.adjustToPollen());
         gp2.dpadRight().toggleOnTrue(robot.aShooter.adjustToNectar());
@@ -54,19 +48,12 @@ public class teleOp extends NextOpMode {
         //// Slap down mechanism gamepad bindings
         gp2.a().toggleOnTrue(robot.slapdown.GoUp());
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
-
+        robot.setGamepad(gp1);
 
     }
 
     @Override
     public void periodic() {
-        DrivePowers drivePower = new DrivePowers(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
-        ManualDrive.headingLock(
-                robot.pedro.follower(),
-                (Controller) Constants.foresightConfig.headingFeedback,
-                drivePower,
-                robot.SITGroup.autoAlign(robot.pedro.follower().pose().y(), robot.pedro.follower().pose().x(), org.firstinspires.ftc.teamcode.robot.ALLIANCE.BLUE)
-        );
 //        robot.COLORGroup.Display();
 //        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }
