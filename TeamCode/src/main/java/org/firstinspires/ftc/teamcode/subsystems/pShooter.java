@@ -14,12 +14,9 @@ import dev.nextftc.units.measuretypes.AngularVelocity;
 public class pShooter implements Mechanism {
     public NextMotor pollenShooter = new NextMotor("pollenShooter", anglePerCount);
 
-    public NextMotor nectarShooter = new NextMotor("nectarShooter");
-
     //// Constructor that gets velocity constants
     public pShooter() {
         pollenShooter.getVelocityConstants().withV(pollenkV).withP(pollenP).withD(pollenD);
-        nectarShooter.getVelocityConstants().withV(nectarkV);
     }
 
     /**
