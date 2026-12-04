@@ -36,7 +36,7 @@ public class testLimeLight extends NextOpMode {
         super (robot);
         this.robot = robot;
 
-        boolean TTiming = timer.seconds() <= 5, TDistance = robot.limeLight.fartherThan();
+//        boolean TTiming = timer.seconds() <= 5, TDistance = robot.limeLight.fartherThan();
         this.TTiming =TTiming;
         this.TDistance = TDistance;
 
@@ -81,7 +81,7 @@ public class testLimeLight extends NextOpMode {
     @Override
     public void periodic(){
         TTiming = timer.seconds() <= 5;
-        TDistance = robot.limeLight.fartherThan();
+//        TDistance = robot.limeLight.fartherThan();
     }
 
 

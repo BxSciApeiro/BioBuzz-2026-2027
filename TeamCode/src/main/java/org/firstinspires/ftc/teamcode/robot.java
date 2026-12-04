@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.subsystems.transfer;
 
 import java.util.Set;
 
+import dev.nextftc.hardware.webcams.NextLimelight;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -27,7 +28,6 @@ public class robot implements NextRobot {
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public colorSensor colorSensor = new colorSensor();
     public aShooter aShooter = new aShooter();
-    public limeLightPlsWork limeLight = new limeLightPlsWork();
     public CommandGamepad gamepad;
 
 
@@ -72,7 +72,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown, COLORGroup, SITGroup, limeLight);
+        return Set.of(pShooter, aShooter, intake, transfer, slapdown, colorSensor);
     }
 
     @Override
