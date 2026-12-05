@@ -28,12 +28,12 @@ public class testServo extends NextOpMode {
 
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
+
         double value_y = gp1.leftStickY().getValue();
         robot.aShooter.adjustHoodtoPollen(value_y);
         Telemetry.log("Value: for Ashooter: ", value_y); //convert to String
-        robot.aShooter.adjustHoodtoNectar(0.0);
+
         double value_x = gp1.rightStickX().getValue();
-        robot.slapdown.TestGoUp(0.0);
         Telemetry.log("Value for SlapDown: ", value_x);
         robot.slapdown.TestGoDown(value_x);
 

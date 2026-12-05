@@ -129,12 +129,13 @@ public class SITGroup implements Mechanism {
     public void setGoal(double y, robot.ALLIANCE alliance, double tof) {
         switch (alliance) {
             case RED:
+                xTarget = 57.8- tof*pedro.follower().velocity().vx;
+                stationaryXTarget = 57.8;
+                break;
+            case BLUE:
                 xTarget = 84.8 - tof*pedro.follower().velocity().vx;
                 stationaryXTarget = 84.8;
                 break;
-            case BLUE:
-                xTarget = 57.8 - tof*pedro.follower().velocity().vx;
-                stationaryXTarget = 57.8;
         }
         if (y > 70.8){
             yTarget = 84.8 - tof*pedro.follower().velocity().vy;
