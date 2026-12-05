@@ -1,12 +1,15 @@
 package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
 
+import static org.firstinspires.ftc.teamcode.robot.alliance;
+
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
+import dev.nextftc.telemetry.Telemetry;
 
 import com.pedropathing.controllers.Controller;
 import com.pedropathing.drivetrain.DrivePowers;
@@ -49,6 +52,7 @@ public class teleOp extends NextOpMode {
         gp2.a().toggleOnTrue(robot.slapdown.GoUp());
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
         robot.setGamepad(gp1);
+
 
     }
 
