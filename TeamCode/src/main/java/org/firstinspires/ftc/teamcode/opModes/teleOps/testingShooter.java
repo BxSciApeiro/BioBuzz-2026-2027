@@ -32,7 +32,6 @@ public class testingShooter extends NextOpMode {
 
     @Override
     public void periodic() {
-        (instant(() -> robot.pShooter.setVelocity(pShooterTarget))).schedule();
         robot.pShooter.setKp(pollenP);
         robot.pShooter.setKd(pollenD);
         robot.pShooter.setKv(pollenkV);

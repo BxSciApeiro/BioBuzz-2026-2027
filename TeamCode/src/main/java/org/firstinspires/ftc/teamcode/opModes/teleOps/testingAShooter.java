@@ -13,9 +13,12 @@ import com.bylazar.telemetry.TelemetryManager;
 import org.firstinspires.ftc.teamcode.robot;
 
 import dev.nextftc.robot.opmode.NextOpMode;
+import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
 
+
+@NextTeleop
 public class testingAShooter extends NextOpMode {
     private final robot robot;
     public static TelemetryManager panelsT = INSTANCE.getTelemetry();
@@ -33,7 +36,6 @@ public class testingAShooter extends NextOpMode {
 
     @Override
     public void periodic() {
-        (instant(() -> robot.aShooter.setVelocity(nectarTarget))).schedule();
         robot.aShooter.setKp(nectarP);
         robot.aShooter.setKd(nectarD);
         robot.aShooter.setKv(nectarkV);

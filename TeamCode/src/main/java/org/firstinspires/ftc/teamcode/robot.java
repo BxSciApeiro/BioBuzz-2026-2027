@@ -26,7 +26,6 @@ public class robot implements NextRobot {
     public intake intake = new intake();
     public transfer transfer = new transfer();
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
-    public colorSensor colorSensor = new colorSensor();
     public aShooter aShooter = new aShooter();
     public CommandGamepad gamepad;
 
@@ -38,7 +37,6 @@ public class robot implements NextRobot {
 
     public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, transfer, slapdown, pedro, gamepad);
 
-    public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
     /**
      * Creates a method that returns a set of all the mechanisms on our robot
      * @return {@link Set<Mechanism>} with all the subsystems on our bot
@@ -72,7 +70,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown, colorSensor);
+        return Set.of(pShooter, aShooter, intake, transfer, slapdown);
     }
 
     @Override

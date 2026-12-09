@@ -54,10 +54,12 @@ public class teleOp extends NextOpMode {
         robot.setGamepad(gp1);
 
 
+
     }
 
     @Override
     public void periodic() {
+        robot.pedro.follower().manual(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
 //        robot.COLORGroup.Display();
 //        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }
