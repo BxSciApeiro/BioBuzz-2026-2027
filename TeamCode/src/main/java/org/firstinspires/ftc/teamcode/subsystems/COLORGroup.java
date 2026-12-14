@@ -1,6 +1,12 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.IntakeConstants.counter;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.IntakeConstants.previous;
+
+import dev.nextftc.control.filters.Debouncer;
+import dev.nextftc.control.filters.EdgeCounterFilter;
 import dev.nextftc.robot.Mechanism;
+import dev.nextftc.telemetry.Telemetry;
 
 public class COLORGroup implements Mechanism {
     private final colorSensor colorsensor;
@@ -15,6 +21,17 @@ public class COLORGroup implements Mechanism {
         return colorsensor.redDetected(colorsensor.getHue());
     }
 
+
+    @Override
+    public void periodic() {
+//        Debouncer debouncer = new Debouncer(2, Debouncer.DebounceType.RISING );
+//        boolean filteredRed = debouncer.calculate(isRedDetected());
+//        if (filteredRed == true && previous == false) {
+//            counter = counter + 1; // maybe divide by looptime
+//            previous = true;
+//        }
+//        Telemetry.log("counter ", counter);
+    }
 
 
 

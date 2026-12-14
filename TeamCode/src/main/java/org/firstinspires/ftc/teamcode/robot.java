@@ -70,7 +70,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown);
+        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup);
     }
 
     @Override

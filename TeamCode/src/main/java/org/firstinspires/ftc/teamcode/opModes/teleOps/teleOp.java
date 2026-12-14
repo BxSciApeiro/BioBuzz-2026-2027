@@ -1,9 +1,6 @@
 package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
 
-import static org.firstinspires.ftc.teamcode.robot.alliance;
-
-import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
@@ -11,9 +8,8 @@ import dev.nextftc.robot.triggers.CommandGamepad;
 import dev.nextftc.robot.triggers.Trigger;
 import dev.nextftc.telemetry.Telemetry;
 
-import com.pedropathing.controllers.Controller;
-import com.pedropathing.drivetrain.DrivePowers;
-import com.pedropathing.follower.ManualDrive;
+import com.bylazar.field.FieldManager;
+import com.bylazar.field.PanelsField;
 
 @SuppressWarnings("Class 'teleop' is never used")
 @NextTeleop(name = "test")
@@ -38,6 +34,7 @@ public class teleOp extends NextOpMode {
         gp2.dpadUp().toggleOnTrue(robot.aShooter.shootPShooter());
         gp2.dpadDown().toggleOnTrue(robot.aShooter.shootNShooter());
         gp2.leftBumper().toggleOnTrue(robot.aShooter.stopAdjustShooter());
+        gp1.b().toggleOnTrue(robot.pShooter.shoot());
 
         //// Transfer/Hopper system gamepad bindings
         gp2.leftBumper().toggleOnTrue(robot.transfer.turnOn());
@@ -47,7 +44,8 @@ public class teleOp extends NextOpMode {
         gp1.dpadUp().toggleOnTrue(robot.aShooter.shootNShooter());
         gp1.dpadDown().toggleOnTrue(robot.aShooter.stopAdjustShooter());
         gp2.leftBumper().toggleOnTrue(robot.aShooter.shootPShooter());
-
+        gp1.a().whileTrue(robot.intake.runIntake());
+        gp1.a().onFalse(robot.intake.stopIntake());
         //// Slap down mechanism gamepad bindings
         gp2.a().toggleOnTrue(robot.slapdown.GoUp());
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
@@ -60,6 +58,9 @@ public class teleOp extends NextOpMode {
     @Override
     public void periodic() {
         robot.pedro.follower().manual(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        Telemetry.log("pose x", robot.pedro.follower().pose().x());
+        Telemetry.log("pose y", robot.pedro.follower().pose().y());
+        Telemetry.log("heading", robot.pedro.follower().pose().heading());
 //        robot.COLORGroup.Display();
 //        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }

@@ -33,7 +33,6 @@ public class SITGroup implements Mechanism {
 
     private final slapDown slapDown;
     private final PedroMechanism pedro;
-    private final CommandGamepad gamepad;
     private final aShooter ashooter;
 
     public SITGroup(intake intake, pShooter pshooter, aShooter ashooter, transfer transfer, slapDown slapDown, PedroMechanism pedro, CommandGamepad gamepad) {
@@ -42,7 +41,6 @@ public class SITGroup implements Mechanism {
         this.transfer = transfer;
         this.slapDown = slapDown;
         this.pedro = pedro;
-        this.gamepad = gamepad;
         this.ashooter = ashooter;
     }
     public Command ShootSeq() {
@@ -159,85 +157,78 @@ public class SITGroup implements Mechanism {
         return pedro.follower().pose().y()-yTarget;
     }
 
-
-    /**
-     * Primes by aligning to the goal, and turning intake trigger to intake + transfer
-     */
-    public void prime() {
-        //Maybe make the 3rd value 0?
-        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
-        ManualDrive.headingLock(
-                pedro.follower(),
-                (Controller) Constants.foresightConfig.headingFeedback,
-                drivePower,
-                autoAlign(getXDiff(), getYDiff())
-        );
-        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferOn());
-        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferBack());
-        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
-        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
-    }
-    /**
-     * Unprimes by turning shooters off, unaligning to the goal, and making triggers just the intake
-     */
-    public void unPrime() {
-        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
-        pedro.follower().manual(drivePower);
-        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runIntake());
-        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runBackwards());
-        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
-        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
-
-    }
+//
+//    /**
+//     * Primes by aligning to the goal, and turning intake trigger to intake + transfer
+//     */
+//    public void prime() {
+//        //Maybe make the 3rd value 0?
+//        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
+//        ManualDrive.headingLock(
+//                pedro.follower(),
+//                (Controller) Constants.foresightConfig.headingFeedback,
+//                drivePower,
+//                autoAlign(getXDiff(), getYDiff())
+//        );
+//        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferOn());
+//        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferBack());
+//        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
+//        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
+//    }
+//    /**
+//     * Unprimes by turning shooters off, unaligning to the goal, and making triggers just the intake
+//     */
+//    public void unPrime() {
+//        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
+//        pedro.follower().manual(drivePower);
+//        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runIntake());
+//        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runBackwards());
+//        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
+//        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
+//
+//    }
 
     @Override
     public void periodic() {
-        // So chopped, but I think it works
-        // get distance from the goal to calculate RPM for shooters
-        double distance = Math.sqrt((Math.pow(getXDiff(), 2))+(Math.pow(getYDiff(),2)));
-        double stationaryDistance = Math.sqrt((Math.pow(getStationaryXDiff(), 2))+(Math.pow(getStationaryYDiff(), 2)));
-
-        // Set pshooter and ashooter to the static variable targets, this will constantly update and run
+//        // So chopped, but I think it works
+//        // get distance from the goal to calculate RPM for shooters
+//        double distance = Math.sqrt((Math.pow(getXDiff(), 2))+(Math.pow(getYDiff(),2)));
+//        double stationaryDistance = Math.sqrt((Math.pow(getStationaryXDiff(), 2))+(Math.pow(getStationaryYDiff(), 2)));
+//
+//        // Set pshooter and ashooter to the static variable targets, this will constantly update and run
         (instant(() -> pshooter.setVelocity(pShooterTarget))).schedule();
         (instant(() -> ashooter.setVelocity(aShooterTarget))).schedule();
 
 
         // Switch for psstate: If primed, make the static variable target the interpolated rpm
         // if not, turn off shooter (make target 0)
-        switch (psstate) {
-            case PRIMEDP:
-                pShooterTarget = pshooter.interpolateRPM(distance);
-                break;
-            case UNPRIMED:
-                pShooterTarget = 0;
-                break;
-        }
-
-        // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
-        // If primed for pollen, use the pshooter interpolation.
-        // If unprimed, set to 0 (off)
-        switch (asstate) {
-            case PRIMEDN:
-//                aShooterTarget = ashooter.interpolateRPM(distance);
-                break;
-            case PRIMEDP:
-                aShooterTarget = pshooter.interpolateRPM(distance);
-                break;
-            case UNPRIMED:
-                aShooterTarget = 0;
-                break;
-        }
+//        switch (psstate) {
+//            case PRIMEDP:
+////                pShooterTarget = pshooter.interpolateRPM(distance);
+//                break;
+//            case UNPRIMED:
+//                pShooterTarget = 0;
+//                break;
+//        }
+//
+//        // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
+//        // If primed for pollen, use the pshooter interpolation.
+//        // If unprimed, set to 0 (off)
+//        switch (asstate) {
+//            case PRIMEDN:
+////                aShooterTarget = ashooter.interpolateRPM(distance);
+//                break;
+//            case PRIMEDP:
+////                aShooterTarget = pshooter.interpolateRPM(distance);
+//                break;
+//            case UNPRIMED:
+//                aShooterTarget = 0;
+//                break;
+//        }
 
         // Create a boolean primed that describes when the robot is primed.
         // This is true when either psstate or asstate (or both) are primed.
         boolean primed  = psstate == robot.PSSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDN;
-
-        // Based on primed, run the code to prime or unprime
-        if (primed) {
-            prime();
-        } else {
-            unPrime();
-        }
 
 
         // Requires data from interpolation to work
@@ -247,6 +238,6 @@ public class SITGroup implements Mechanism {
         // We also set the goal using where we are on the field (very smart Daniel!),
         // the alliance (using an enum), and the TOF, which is again interpolated
         // The TOF here is required for shooting on the move (SOTM)
-        setGoal(pedro.follower().pose().y(), robot.getAlliance(), pshooter.interpolateTOF(stationaryDistance));
+//        setGoal(pedro.follower().pose().y(), robot.getAlliance(), pshooter.interpolateTOF(stationaryDistance));
     }
 }

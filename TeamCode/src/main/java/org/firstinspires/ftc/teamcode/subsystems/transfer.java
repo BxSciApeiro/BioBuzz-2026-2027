@@ -13,14 +13,14 @@ import dev.nextftc.robot.opmode.NextTeleop;
 public class transfer implements Mechanism {
 
     //CHANGE FOR MOTOR Pls
-    private final NextMotor transfer = new NextMotor("transfer");
+    private final NextCRServo transfer = new NextCRServo("transfer");
 
     /**
      * Turn on transfer mechanism (hopper)
      * @return Command
      */
     public Command turnOn(){
-        return instant(() -> transfer.setThrottle(transferConstants.MaxThrottle));
+        return instant(() -> transfer.setPower(transferConstants.MaxThrottle));
     }
 
     /**
@@ -28,7 +28,7 @@ public class transfer implements Mechanism {
      * @return Command
      */
     public Command turnOff(){
-        return instant(() -> transfer.setThrottle(transferConstants.turnOff));
+        return instant(() -> transfer.setPower(transferConstants.turnOff));
 
     }
 
@@ -37,7 +37,7 @@ public class transfer implements Mechanism {
      * @return Command
      */
     public Command MoveBackwards(){
-        return instant(() -> transfer.setThrottle(-(transferConstants.MaxThrottle)));
+        return instant(() -> transfer.setPower(-(transferConstants.MaxThrottle)));
     }
 
 
