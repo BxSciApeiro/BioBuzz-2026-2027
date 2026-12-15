@@ -28,6 +28,8 @@ public class testingShooter extends NextOpMode {
     @Override
     public void start() {
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
+        gp1.a().whileTrue(robot.intake.runIntake());
+        gp1.a().onFalse(robot.intake.stopIntake());
         (instant(() -> robot.pShooter.setVelocity(pShooterTarget))).schedule();
     }
 
