@@ -24,8 +24,8 @@ public class Constants {
                 c.frontRightName.set("frontRight");
                 c.backLeftName.set("backLeft");
                 c.backRightName.set("backRight");
-                c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
-                c.frontLeftDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+                c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
 

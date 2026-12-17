@@ -30,6 +30,10 @@ public class testingShooter extends NextOpMode {
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
         gp1.a().whileTrue(robot.intake.runIntake());
         gp1.a().onFalse(robot.intake.stopIntake());
+        gp1.a().whileTrue(robot.crollers.movePollenRoller());
+        gp1.a().whileTrue(robot.crollers.moveNectarRoller());
+        gp1.a().onFalse(robot.crollers.stopNectarRoller());
+        gp1.a().onFalse(robot.crollers.stopPollenRoller());
         (instant(() -> robot.pShooter.setVelocity(pShooterTarget))).schedule();
     }
 

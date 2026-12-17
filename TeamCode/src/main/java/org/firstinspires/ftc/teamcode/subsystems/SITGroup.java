@@ -157,24 +157,23 @@ public class SITGroup implements Mechanism {
         return pedro.follower().pose().y()-yTarget;
     }
 
-//
-//    /**
-//     * Primes by aligning to the goal, and turning intake trigger to intake + transfer
-//     */
-//    public void prime() {
-//        //Maybe make the 3rd value 0?
-//        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
-//        ManualDrive.headingLock(
-//                pedro.follower(),
-//                (Controller) Constants.foresightConfig.headingFeedback,
-//                drivePower,
-//                autoAlign(getXDiff(), getYDiff())
-//        );
-//        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferOn());
-//        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferBack());
-//        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
-//        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
-//    }
+    /**
+     * Primes by aligning to the goal, and turning intake trigger to intake + transfer
+     */
+    public void prime() {
+        //Maybe make the 3rd value 0?
+        DrivePowers drivePower = new DrivePowers(-robot.getGamepad().leftStickY().getValue(), robot.getGamepad().leftStickX().getValue(), robot.getGamepad().rightStickX().getValue());
+        ManualDrive.headingLock(
+                pedro.follower(),
+                (Controller) Constants.foresightConfig.headingFeedback,
+                drivePower,
+                autoAlign(getXDiff(), getYDiff())
+        );
+        robot.getGamepad().leftTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferOn());
+        robot.getGamepad().rightTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferBack());
+        robot.getGamepad().leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
+        robot.getGamepad().rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
+    }
 //    /**
 //     * Unprimes by turning shooters off, unaligning to the goal, and making triggers just the intake
 //     */

@@ -5,6 +5,7 @@ import org.firstinspires.ftc.teamcode.subsystems.COLORGroup;
 import org.firstinspires.ftc.teamcode.subsystems.SITGroup;
 import org.firstinspires.ftc.teamcode.subsystems.aShooter;
 import org.firstinspires.ftc.teamcode.subsystems.colorSensor;
+import org.firstinspires.ftc.teamcode.subsystems.counterRollers;
 import org.firstinspires.ftc.teamcode.subsystems.intake;
 import org.firstinspires.ftc.teamcode.subsystems.limeLightPlsWork;
 import org.firstinspires.ftc.teamcode.subsystems.pShooter;
@@ -27,12 +28,17 @@ public class robot implements NextRobot {
     public transfer transfer = new transfer();
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public aShooter aShooter = new aShooter();
-    public CommandGamepad gamepad;
+    public static CommandGamepad gamepad;
+    public counterRollers crollers = new counterRollers();
 
 
     // This might throw bc of null stuff..
     public void setGamepad(CommandGamepad opModeGamepad) {
         gamepad = opModeGamepad;
+    }
+
+    public static CommandGamepad getGamepad() {
+        return gamepad;
     }
 
     public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, transfer, slapdown, pedro, gamepad);
@@ -70,7 +76,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup);
+        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup, crollers);
     }
 
     @Override

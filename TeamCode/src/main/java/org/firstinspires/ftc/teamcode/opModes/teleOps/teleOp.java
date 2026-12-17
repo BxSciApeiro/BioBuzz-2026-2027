@@ -49,6 +49,8 @@ public class teleOp extends NextOpMode {
         //// Slap down mechanism gamepad bindings
         gp2.a().toggleOnTrue(robot.slapdown.GoUp());
         gp2.a().toggleOnFalse(robot.slapdown.GoDown());
+        gp1.x().onTrue(robot.crollers.moveNectarRoller());
+        gp1.x().onTrue(robot.crollers.movePollenRoller());
         robot.setGamepad(gp1);
 
 
