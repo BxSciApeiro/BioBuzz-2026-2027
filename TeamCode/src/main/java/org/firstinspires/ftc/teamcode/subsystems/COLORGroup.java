@@ -24,13 +24,20 @@ public class COLORGroup implements Mechanism {
 
     @Override
     public void periodic() {
-//        Debouncer debouncer = new Debouncer(2, Debouncer.DebounceType.RISING );
-//        boolean filteredRed = debouncer.calculate(isRedDetected());
-//        if (filteredRed == true && previous == false) {
-//            counter = counter + 1; // maybe divide by looptime
-//            previous = true;
-//        }
-//        Telemetry.log("counter ", counter);
+        Debouncer debouncer = new Debouncer(2, Debouncer.DebounceType.RISING );
+       boolean filteredRed = debouncer.calculate(isRedDetected());
+       if (isRedDetected() == true && previous == false) {
+           counter = counter + 1;
+           previous = true;
+       }
+       if (isRedDetected() == false && previous == true) {
+           previous = false;
+       }
+
+       Telemetry.log("counter ", counter);
+       Telemetry.log("is red detected, ", isRedDetected());
+       Telemetry.log("filtered ", filteredRed);
+       Telemetry.log("filteredRed and previous",filteredRed == true && previous == false );
     }
 
 

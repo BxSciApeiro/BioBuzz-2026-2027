@@ -30,6 +30,7 @@ public class robot implements NextRobot {
     public aShooter aShooter = new aShooter();
     public static CommandGamepad gamepad;
     public counterRollers crollers = new counterRollers();
+    public colorSensor colorSensor = new colorSensor();
 
 
     // This might throw bc of null stuff..
@@ -43,6 +44,7 @@ public class robot implements NextRobot {
 
     public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, transfer, slapdown, pedro, gamepad);
 
+    public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
     /**
      * Creates a method that returns a set of all the mechanisms on our robot
      * @return {@link Set<Mechanism>} with all the subsystems on our bot
@@ -76,7 +78,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup, crollers);
+        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup, crollers, COLORGroup);
     }
 
     @Override
