@@ -124,22 +124,22 @@ public class SITGroup implements Mechanism {
      * @param tof time of flight at the current position
      */
 
-    public void setGoal(double y, robot.ALLIANCE alliance, double tof) {
+    public void setGoal(double y, robot.ALLIANCE alliance) {
         switch (alliance) {
             case RED:
-                xTarget = 57.8- tof*pedro.follower().velocity().vx;
+                xTarget = 57.8;
                 stationaryXTarget = 57.8;
                 break;
             case BLUE:
-                xTarget = 84.8 - tof*pedro.follower().velocity().vx;
+                xTarget = 84.8;
                 stationaryXTarget = 84.8;
                 break;
         }
         if (y > 70.8){
-            yTarget = 84.8 - tof*pedro.follower().velocity().vy;
+            yTarget = 84.8;
             stationaryYTarget = 84.8;
         }else {
-            yTarget = 56.8 - tof*pedro.follower().velocity().vy;
+            yTarget = 56.8;
             stationaryYTarget = 56.8;
         }
     }
@@ -201,29 +201,29 @@ public class SITGroup implements Mechanism {
 
         // Switch for psstate: If primed, make the static variable target the interpolated rpm
         // if not, turn off shooter (make target 0)
-//        switch (psstate) {
-//            case PRIMEDP:
-////                pShooterTarget = pshooter.interpolateRPM(distance);
-//                break;
-//            case UNPRIMED:
-//                pShooterTarget = 0;
-//                break;
-//        }
+        switch (psstate) {
+            case PRIMEDP:
+                pShooterTarget = 6500;
+                break;
+            case UNPRIMED:
+                pShooterTarget = 0;
+                break;
+        }
+
+        // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
+        // If primed for pollen, use the pshooter interpolation.
+        // If unprimed, set to 0 (off)
+        switch (asstate) {
+            case PRIMEDN:
 //
-//        // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
-//        // If primed for pollen, use the pshooter interpolation.
-//        // If unprimed, set to 0 (off)
-//        switch (asstate) {
-//            case PRIMEDN:
-////                aShooterTarget = ashooter.interpolateRPM(distance);
-//                break;
-//            case PRIMEDP:
-////                aShooterTarget = pshooter.interpolateRPM(distance);
-//                break;
-//            case UNPRIMED:
-//                aShooterTarget = 0;
-//                break;
-//        }
+                break;
+            case PRIMEDP:
+//                aShooterTarget = pshooter.interpolateRPM(distance);
+                break;
+            case UNPRIMED:
+                aShooterTarget = 0;
+                break;
+        }
 
         // Create a boolean primed that describes when the robot is primed.
         // This is true when either psstate or asstate (or both) are primed.
@@ -237,6 +237,6 @@ public class SITGroup implements Mechanism {
         // We also set the goal using where we are on the field (very smart Daniel!),
         // the alliance (using an enum), and the TOF, which is again interpolated
         // The TOF here is required for shooting on the move (SOTM)
-//        setGoal(pedro.follower().pose().y(), robot.getAlliance(), pshooter.interpolateTOF(stationaryDistance));
+        setGoal(pedro.follower().pose().y(), robot.getAlliance());
     }
 }
