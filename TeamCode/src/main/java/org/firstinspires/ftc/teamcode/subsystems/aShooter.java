@@ -45,8 +45,10 @@ public class aShooter implements Mechanism {
 
     public enum ballType {
         POLLEN,
-        NECTAR
+        NECTAR,
+        UNKNOWN
     }
+    private ballType balltype = ballType.UNKNOWN;
     private final NextMotor adjustableShooter = new NextMotor("nectarShooter");
     private final NextServo adjust = new NextServo("ServoAdjust");
 
@@ -69,12 +71,14 @@ public class aShooter implements Mechanism {
     public Command adjustToPollen(){
         return parallel(
                 instant(() -> setBallType(ballType.POLLEN)),
+                instant(() -> balltype = ballType.POLLEN),
                 instant(()-> adjust.setPosition(pollenPos))
         );
     }
     public Command adjustToNectar(){
         return parallel(
                 instant(() -> setBallType(ballType.NECTAR)),
+                instant(() -> balltype = ballType.NECTAR),
                 instant(()-> adjust.setPosition(nectarPos))
         );
     }
@@ -104,6 +108,9 @@ public class aShooter implements Mechanism {
 
     public double getAdjustPosition() {
         return adjust.getPosition();
+    }
+    public ballType getBallType(){
+        return balltype;
     }
 
 }

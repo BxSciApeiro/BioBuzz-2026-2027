@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
 
 import org.firstinspires.ftc.teamcode.robot;
+import org.firstinspires.ftc.teamcode.subsystems.aShooter;
+
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -28,30 +30,46 @@ public class teleOp extends NextOpMode {
         CommandGamepad gp1 = new CommandGamepad(gamepad1);
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
 
-        //// Shooting mechanism gamepad Bindings
-        gp2.dpadLeft().toggleOnTrue(robot.aShooter.adjustToPollen());
-        gp2.dpadRight().toggleOnTrue(robot.aShooter.adjustToNectar());
-        gp2.dpadUp().toggleOnTrue(robot.aShooter.shootPShooter());
-        gp2.dpadDown().toggleOnTrue(robot.aShooter.shootNShooter());
-        gp2.leftBumper().toggleOnTrue(robot.aShooter.stopAdjustShooter());
-        gp1.b().toggleOnTrue(robot.pShooter.shoot());
+        ////// Shooting mechanism gamepad Bindings \\\\\\
+        gp1.x().toggleOnTrue(robot.pShooter.shoot());
+        gp1.x().toggleOnFalse(robot.pShooter.stop());
 
-        //// Transfer/Hopper system gamepad bindings
-        gp2.leftBumper().toggleOnTrue(robot.transfer.turnOn());
-        gp2.leftBumper().toggleOnFalse(robot.transfer.turnOff());
-        gp1.dpadRight().toggleOnTrue(robot.aShooter.adjustToNectar());
-        gp1.dpadLeft().toggleOnTrue(robot.aShooter.adjustToPollen());
-        gp1.dpadUp().toggleOnTrue(robot.aShooter.shootNShooter());
-        gp1.dpadDown().toggleOnTrue(robot.aShooter.stopAdjustShooter());
-        gp2.leftBumper().toggleOnTrue(robot.aShooter.shootPShooter());
-        gp1.a().whileTrue(robot.intake.runIntake());
-        gp1.a().onFalse(robot.intake.stopIntake());
-        //// Slap down mechanism gamepad bindings
-        gp2.a().onTrue(robot.slapdown.GoUp());
-        gp2.a().toggleOnFalse(robot.slapdown.GoDown());
-        gp1.x().onTrue(robot.crollers.moveNectarRoller());
-        gp1.x().onTrue(robot.crollers.movePollenRoller());
+        gp1.y().toggleOnTrue(robot.aShooter.adjustToPollen());
+        gp1.b().toggleOnFalse(robot.aShooter.adjustToNectar());
+
+        if (robot.aShooter.getBallType() == aShooter.ballType.POLLEN){
+            gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
+        } else if (robot.aShooter.getBallType() == aShooter.ballType.NECTAR){
+            gp1.a().toggleOnTrue(robot.aShooter.shootNShooter());
+        } else {
+            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+            Telemetry.log("Unknown position for ashooter: ", aShooter.ballType.UNKNOWN);
+        }
+
+
+        ////// Transfer/Hopper system gamepad bindings \\\\\\
+
+        //// our non Existant transfer ig
+        //gp2.leftBumper().toggleOnTrue(robot.transfer.turnOn());
+        //gp2.leftBumper().toggleOnFalse(robot.transfer.turnOff());
+
+        //// Intake stuff ig
+        gp1.dpadRight().onTrue(robot.intake.runIntake());
+        gp1.dpadDown().onTrue(robot.intake.stopIntake());
+        gp1.rightBumper().onTrue((robot.intake.runBackwards()));
+
+        ////// Slap down & rollers mechanism gamepad bindings \\\\\\
+
+        ////Slapdown
+        gp1.dpadUp().onFalse(robot.slapdown.GoUp());
+        gp1.dpadUp().onTrue(robot.slapdown.GoDown());
+
+        ////Counter Rollers
+        gp1.dpadLeft().onTrue(robot.crollers.moveNectarRoller());
+        gp1.dpadLeft().onTrue(robot.crollers.movePollenRoller());
+
         robot.setGamepad(gp1);
+
 
 
 
@@ -67,3 +85,8 @@ public class teleOp extends NextOpMode {
 //        Telemetry.log("isred?, ", robot.COLORGroup.isRedDetected());
     }
 }
+
+
+
+
+
