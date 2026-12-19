@@ -113,4 +113,9 @@ public class aShooter implements Mechanism {
         return balltype;
     }
 
+    @Override
+    public void periodic() {
+        adjustableShooter.update();
+    }
+
 }
