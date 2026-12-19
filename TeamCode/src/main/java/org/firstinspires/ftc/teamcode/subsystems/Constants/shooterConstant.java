@@ -8,7 +8,7 @@ import dev.nextftc.units.measuretypes.AngularVelocity;
 
 @Configurable
 public class shooterConstant {
-    public static double pollenkV = 0.0018;
+    public static double pollenkV = 0.0001;
     public static double nectarkV = 0.5;
 
     public static double ticksperrev = 29;
