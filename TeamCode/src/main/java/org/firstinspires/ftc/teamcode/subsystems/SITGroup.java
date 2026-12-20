@@ -218,14 +218,12 @@ public class SITGroup implements Mechanism {
         // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
         // If primed for pollen, use the pshooter interpolation.
         // If unprimed, set to 0 (off)
+
         switch (asstate) {
             case PRIMEDN:
 //
                 break;
             case PRIMEDP:
-                ashooter.setKp(nectarP);
-                ashooter.setKv(nectarkV);
-                ashooter.setKd(nectarD);
                 aShooterTarget = 6500;
                 break;
             case UNPRIMED:
@@ -236,6 +234,8 @@ public class SITGroup implements Mechanism {
 
                 break;
         }
+
+
 
         // Create a boolean primed that describes when the robot is primed.
         // This is true when either psstate or asstate (or both) are primed.
