@@ -37,6 +37,7 @@ public class teleOp extends NextOpMode {
         gp1.y().toggleOnTrue(robot.aShooter.adjustToPollen());
         gp1.b().toggleOnFalse(robot.aShooter.adjustToNectar());
 
+        /*
         if (robot.aShooter.getBallType() == aShooter.ballType.POLLEN){
             gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
             gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
@@ -48,6 +49,8 @@ public class teleOp extends NextOpMode {
             gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
             Telemetry.log("Unknown position for ashooter: ", aShooter.ballType.UNKNOWN);
         }
+
+         */
 
 
         ////// Transfer/Hopper system gamepad bindings \\\\\\

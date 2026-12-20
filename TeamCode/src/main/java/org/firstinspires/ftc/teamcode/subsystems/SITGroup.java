@@ -121,7 +121,7 @@ public class SITGroup implements Mechanism {
      * Sets the hive coordinate target (run in periodic)
      * @param alliance alliance color the robot is in (required to know which hive)
      * @param y y coordinate of current robot (required to know which side of hive)
-     * @param tof time of flight at the current position
+     * @param  \time of flight at the current position
      */
 
     public void setGoal(double y, robot.ALLIANCE alliance) {
