@@ -20,6 +20,9 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstan
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;
 
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -204,6 +207,10 @@ public class SITGroup implements Mechanism {
         // if not, turn off shooter (make target 0)
         switch (psstate) {
             case PRIMEDP:
+                // if u try the turn off make sure u do this :
+//                pshooter.setKp(pollenP);
+//                pshooter.setKd(pollenD);
+//                pshooter.setKv(pollenkV);
                 pShooterTarget = 6500;
                 break;
             case UNPRIMED:
