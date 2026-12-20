@@ -39,10 +39,13 @@ public class teleOp extends NextOpMode {
 
         if (robot.aShooter.getBallType() == aShooter.ballType.POLLEN){
             gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
+            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
         } else if (robot.aShooter.getBallType() == aShooter.ballType.NECTAR){
             gp1.a().toggleOnTrue(robot.aShooter.shootNShooter());
+            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
         } else {
             gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+            gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
             Telemetry.log("Unknown position for ashooter: ", aShooter.ballType.UNKNOWN);
         }
 
@@ -61,8 +64,8 @@ public class teleOp extends NextOpMode {
         ////// Slap down & rollers mechanism gamepad bindings \\\\\\
 
         ////Slapdown
-        gp1.dpadUp().onFalse(robot.slapdown.GoUp());
-        gp1.dpadUp().onTrue(robot.slapdown.GoDown());
+        gp1.dpadUp().toggleOnFalse(robot.slapdown.GoUp());
+        gp1.dpadUp().toggleOnTrue(robot.slapdown.GoDown());
 
         ////Counter Rollers
         gp1.dpadLeft().onTrue(robot.crollers.moveNectarRoller());
