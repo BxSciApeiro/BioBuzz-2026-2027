@@ -31,21 +31,21 @@ public class teleOp extends NextOpMode {
         CommandGamepad gp2 = new CommandGamepad(gamepad2);
 
         ////// Shooting mechanism gamepad Bindings \\\\\\
-        gp1.x().toggleOnTrue(robot.pShooter.shoot());
-        gp1.x().toggleOnFalse(robot.pShooter.stop());
+        gp1.b().toggleOnTrue(robot.pShooter.shoot());
+        gp1.b().toggleOnFalse(robot.pShooter.stop());
 
         gp1.y().toggleOnTrue(robot.aShooter.adjustToPollen());
-        gp1.b().toggleOnFalse(robot.aShooter.adjustToNectar());
+        gp1.a().toggleOnFalse(robot.aShooter.adjustToNectar());
 
         if (robot.aShooter.getBallType() == aShooter.ballType.POLLEN){
-            gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
-            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+            gp1.x().toggleOnTrue(robot.aShooter.shootPShooter());
+            gp1.x().toggleOnFalse(robot.aShooter.stopAdjustShooter());
         } else if (robot.aShooter.getBallType() == aShooter.ballType.NECTAR){
-            gp1.a().toggleOnTrue(robot.aShooter.shootNShooter());
-            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+            gp1.x().toggleOnTrue(robot.aShooter.shootNShooter());
+            gp1.x().toggleOnFalse(robot.aShooter.stopAdjustShooter());
         } else {
-            gp1.a().toggleOnFalse(robot.aShooter.stopAdjustShooter());
-            gp1.a().toggleOnTrue(robot.aShooter.shootPShooter());
+            gp1.x().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+            gp1.x().toggleOnTrue(robot.aShooter.shootPShooter());
             Telemetry.log("Unknown position for ashooter: ", aShooter.ballType.UNKNOWN);
         }
 
@@ -59,17 +59,17 @@ public class teleOp extends NextOpMode {
         //// Intake stuff ig
         gp1.dpadRight().onTrue(robot.intake.runIntake());
         gp1.dpadDown().onTrue(robot.intake.stopIntake());
-        gp1.rightBumper().onTrue((robot.intake.runBackwards()));
+        gp1.dpadLeft().onTrue((robot.intake.runBackwards()));
 
         ////// Slap down & rollers mechanism gamepad bindings \\\\\\
 
         ////Slapdown
-        gp1.dpadUp().toggleOnFalse(robot.slapdown.GoUp());
-        gp1.dpadUp().toggleOnTrue(robot.slapdown.GoDown());
+        gp1.leftBumper().toggleOnFalse(robot.slapdown.GoUp());
+        gp1.leftBumper().toggleOnTrue(robot.slapdown.GoDown());
 
         ////Counter Rollers
-        gp1.dpadLeft().onTrue(robot.crollers.moveNectarRoller());
-        gp1.dpadLeft().onTrue(robot.crollers.movePollenRoller());
+        gp1.dpadUp().onTrue(robot.crollers.moveNectarRoller());
+        gp1.dpadUp().onTrue(robot.crollers.movePollenRoller());
 
         robot.setGamepad(gp1);
 
