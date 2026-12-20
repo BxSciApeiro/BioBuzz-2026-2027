@@ -5,11 +5,14 @@ import com.pedropathing.ivy.Command;
 import org.firstinspires.ftc.teamcode.subsystems.Constants.transferConstants;
 
 import dev.nextftc.hardware.actuators.NextCRServo;
+import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.opmode.NextTeleop;
 
 @NextTeleop
 public class transfer implements Mechanism {
+
+    //CHANGE FOR MOTOR Pls
     private final NextCRServo transfer = new NextCRServo("transfer");
 
     /**

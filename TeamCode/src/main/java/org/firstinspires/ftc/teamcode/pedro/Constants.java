@@ -32,17 +32,16 @@ public class Constants {
             }
     );
 
-    public static PinpointConfig localizerConfig = new PinpointConfig( c-> {
+    public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
-        c.xPodOffset.set(5.025694);
-        c.yPodOffset.set(5.58243819);
+        c.xPodOffset.set(-0.8725785833644116);
+        c.yPodOffset.set(-2.782428471122201);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
         c.offsetUnits.set(DistanceUnit.INCH);
-    }
-    );
+    });
 
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
@@ -78,7 +77,10 @@ public class Constants {
 
         );
     }
-    public static double rotation;
+    public static double xTarget;
+    public static double yTarget;
+    public static double stationaryXTarget;
+    public static double stationaryYTarget;
 
 
 }

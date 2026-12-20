@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import dev.nextftc.hardware.sensors.NextColorDistanceSensor;
 import dev.nextftc.hardware.sensors.colors.NextColor;
 import dev.nextftc.robot.Mechanism;
-import dev.nextftc.robot.Telemetry;
+import dev.nextftc.telemetry.Telemetry;
 
 public class colorSensor implements Mechanism {
     NextColorDistanceSensor colorSensor = new NextColorDistanceSensor("colorSensor");
@@ -16,9 +16,33 @@ public class colorSensor implements Mechanism {
 //            counter = counter+1;
 //            previousColor = currentColor;
 //        }
+
         colorSensor.update();
 
         Telemetry.log("color: ", colorSensor.getColor());
         Telemetry.log("debug: ", colorSensor.debug());
+    }
+
+    public float getHue() {
+        return colorSensor.getHue();
+    }
+
+    public boolean redDetected(float hue) {
+        double r = hue-15;
+        if(r >= 0){
+            return true;
+        }
+        else {
+            return false;
+        }
+    }
+    public boolean yellowDetected(float hue) {
+        double y = Math.abs(hue- 100);
+        if(y <= 3){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 }

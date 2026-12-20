@@ -20,6 +20,9 @@ buildscript {
         mavenCentral()
         google()
         maven {
+            url "https://mymaven.bylazar.com/releases"
+        }
+        maven {
             url "https://repo.dairy.foundation/releases"
         }
     }
@@ -34,6 +37,9 @@ android {
     namespace = 'org.firstinspires.ftc.teamcode'
 
     packagingOptions {
+        jniLibs {
+            pickFirsts += ['**/*.so']
+        }
         jniLibs.useLegacyPackaging true
     }
 }
