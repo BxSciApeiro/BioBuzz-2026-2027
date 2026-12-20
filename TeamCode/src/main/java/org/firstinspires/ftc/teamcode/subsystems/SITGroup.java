@@ -16,6 +16,9 @@ import static org.firstinspires.ftc.teamcode.pedro.Constants.yTarget;
 import static org.firstinspires.ftc.teamcode.robot.asstate;
 import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.aShooterTarget;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 
 
@@ -46,17 +49,15 @@ public class SITGroup implements Mechanism {
     public Command ShootSeq() {
         return sequential(
                 pshooter.shoot(),
-                waitMs(1000),
+                waitMs(1500),
                 intake.runIntake(),
-                transfer.turnOn(),
-                waitMs(1000)
+                waitMs(4000)
         );
     }
     public Command StopShoot() {
         return sequential(
                 pshooter.stop(),
-                intake.stopIntake(),
-                transfer.turnOff()
+                intake.stopIntake()
         );
     }
     public Command ShootNStop(){
@@ -206,7 +207,11 @@ public class SITGroup implements Mechanism {
                 pShooterTarget = 6500;
                 break;
             case UNPRIMED:
-                pShooterTarget = 0;
+                pShooterTarget = -100;
+                // if u want to try off:
+                // pShooterTarget = 0;
+//                 pshooter.setKp(0);
+//                 pshooter.setKv(0);
                 break;
         }
 
@@ -218,10 +223,17 @@ public class SITGroup implements Mechanism {
 //
                 break;
             case PRIMEDP:
-//                aShooterTarget = pshooter.interpolateRPM(distance);
+                ashooter.setKp(nectarP);
+                ashooter.setKv(nectarkV);
+                ashooter.setKd(nectarD);
+                aShooterTarget = 6500;
                 break;
             case UNPRIMED:
                 aShooterTarget = 0;
+                // similarly if u want to try off:
+//                ashooter.setKv(0);
+//                ashooter.setKp(0);
+
                 break;
         }
 
