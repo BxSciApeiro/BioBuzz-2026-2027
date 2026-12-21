@@ -15,7 +15,6 @@ public class pShooter implements Mechanism {
     public NextMotor pollenShooter = new NextMotor("pollenShooter", anglePerCount);
 
     private ballType balltype = shooterConstant.PShooterBallType;
-    //// Constructor that gets velocity constants
     public pShooter() {
         pollenShooter.getVelocityConstants().withV(pollenkV).withP(pollenP).withD(pollenD);
     }
