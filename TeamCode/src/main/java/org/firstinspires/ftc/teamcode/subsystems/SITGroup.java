@@ -16,9 +16,8 @@ import static org.firstinspires.ftc.teamcode.pedro.Constants.yTarget;
 import static org.firstinspires.ftc.teamcode.robot.asstate;
 import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.aShooterTarget;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingAShoot;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingPShoot;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
@@ -191,6 +190,13 @@ public class SITGroup implements Mechanism {
 //
 //    }
 
+    public void changePTarget(double changeamt) {
+        changingPShoot = changingPShoot + changeamt;
+    }
+    public void changeATarget(double changeamt) {
+        changingAShoot = changingAShoot + changeamt;
+    }
+
     @Override
     public void periodic() {
 //        // So chopped, but I think it works
@@ -208,17 +214,16 @@ public class SITGroup implements Mechanism {
         switch (psstate) {
             case PRIMEDP:
                 // if u try the turn off make sure u do this :
-//                pshooter.setKp(pollenP);
-//                pshooter.setKd(pollenD);
-//                pshooter.setKv(pollenkV);
-                pShooterTarget = 6500;
+                pshooter.setKp(pollenP);
+                pshooter.setKd(pollenD);
+                pshooter.setKv(pollenkV);
+                pShooterTarget = changingPShoot;
                 break;
             case UNPRIMED:
-                pShooterTarget = -100;
                 // if u want to try off:
-                // pShooterTarget = 0;
-//                 pshooter.setKp(0);
-//                 pshooter.setKv(0);
+                 pShooterTarget = 0;
+                 pshooter.setKp(0);
+                 pshooter.setKv(0);
                 break;
         }
 
@@ -231,13 +236,18 @@ public class SITGroup implements Mechanism {
 //
                 break;
             case PRIMEDP:
-                aShooterTarget = 6500;
+
+                ashooter.setKp(pollenP);
+                ashooter.setKd(pollenD);
+                ashooter.setKv(pollenkV);
+                aShooterTarget = changingAShoot;
                 break;
             case UNPRIMED:
                 aShooterTarget = 0;
                 // similarly if u want to try off:
-//                ashooter.setKv(0);
-//                ashooter.setKp(0);
+                ashooter.setKv(0);
+                ashooter.setKp(0);
+                ashooter.setKd(0);
 
                 break;
         }

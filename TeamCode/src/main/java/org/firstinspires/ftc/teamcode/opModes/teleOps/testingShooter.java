@@ -34,7 +34,7 @@ public class testingShooter extends NextOpMode {
         gp1.a().whileTrue(robot.crollers.moveNectarRoller());
         gp1.a().onFalse(robot.crollers.stopNectarRoller());
         gp1.a().onFalse(robot.crollers.stopPollenRoller());
-        (instant(() -> robot.pShooter.setVelocity(pShooterTarget))).schedule();
+        gp1.b().onTrue(robot.pShooter.shoot());
     }
 
     @Override

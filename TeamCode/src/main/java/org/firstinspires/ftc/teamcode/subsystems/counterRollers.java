@@ -6,10 +6,11 @@ import dev.nextftc.hardware.actuators.NextCRServo;
 import dev.nextftc.robot.Mechanism;;
 
 public class counterRollers implements Mechanism {
-    private final NextCRServo pollenRo = new NextCRServo("pollenRoller");
+    private final NextCRServo pollenRo = new NextCRServo("pollenRoller").reverse();
     private final NextCRServo nectarRo = new NextCRServo("nectarRoller");
+
     public Command movePollenRoller() {
-        return instant(() -> pollenRo.setPower(-1));
+        return instant(() -> pollenRo.setPower(1));
     }
 
     public Command moveNectarRoller() {
@@ -22,5 +23,4 @@ public class counterRollers implements Mechanism {
     public Command stopNectarRoller() {
         return instant(() -> nectarRo.setPower(0));
     }
-
 }
