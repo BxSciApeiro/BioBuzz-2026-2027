@@ -5,18 +5,38 @@ import dev.nextftc.control.util.InterpolatingMap;
 import dev.nextftc.hardware.actuators.NextMotor;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.units.Units;
-import static org.firstinspires.ftc.teamcode.robot.psstate;
 
 import org.firstinspires.ftc.teamcode.robot;
+import org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant;
 
 import dev.nextftc.units.measuretypes.AngularVelocity;
 
 public class pShooter implements Mechanism {
     public NextMotor pollenShooter = new NextMotor("pollenShooter", anglePerCount);
 
+    private ballType balltype = shooterConstant.PShooterBallType;
     //// Constructor that gets velocity constants
     public pShooter() {
         pollenShooter.getVelocityConstants().withV(pollenkV).withP(pollenP).withD(pollenD);
+    }
+    public void updatePID (ballType balltype) {
+        switch(balltype) {
+            case POLLEN:
+                pShooterTarget = theoreticalPTarget;
+                pollenShooter.getVelocityConstants().setKP(pollenP);
+                pollenShooter.getVelocityConstants().setKD(pollenD);
+                pollenShooter.getVelocityConstants().setKV(pollenkV);
+                break;
+            case NECTAR:
+                //// YE so if it ever switches to this then smth
+                //// def went wrong...
+                break;
+            case UNPRIMED:
+                pShooterTarget = noTarget;
+                pollenShooter.getVelocityConstants().setKV(stopkV);
+                pollenShooter.getVelocityConstants().setKP(stopP);
+                pollenShooter.getVelocityConstants().setKD(stopD);
+        }
     }
 
     /**
@@ -24,7 +44,7 @@ public class pShooter implements Mechanism {
      * @return shooting command
      */
     public Command shoot() {
-        return instant(() -> psstate = robot.PSSTATE.PRIMEDP);
+        return instant(() -> balltype = ballType.POLLEN);
     }
 
     /**
@@ -32,7 +52,7 @@ public class pShooter implements Mechanism {
      * @return stops Shooter command
      */
     public Command stop() {
-        return instant(() -> psstate = robot.PSSTATE.UNPRIMED);
+        return instant(() -> balltype = ballType.UNPRIMED);
     }
 
     public void setVelocity(double vel) {
@@ -58,6 +78,12 @@ public class pShooter implements Mechanism {
 
     public void setKd(double val) {
         pollenShooter.getVelocityConstants().setKD(val);
+    }
+
+
+    ////Returns ball type
+    public ballType getBallType(){
+        return balltype;
     }
 
     @Override

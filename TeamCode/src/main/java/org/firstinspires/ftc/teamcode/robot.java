@@ -55,20 +55,10 @@ public class robot implements NextRobot {
         BLUE
     }
 
-    public enum PSSTATE {
-        PRIMEDP,
-        UNPRIMED;
-    }
-    public enum ASSTATE {
-        PRIMEDP,
-        PRIMEDN,
-        UNPRIMED;
-    }
 
     public static ALLIANCE alliance;
-    public static PSSTATE psstate = PSSTATE.UNPRIMED;
-    public static ASSTATE asstate = ASSTATE.UNPRIMED;
 
+    ////What are we thinking here??????????????
     public static ALLIANCE getAlliance() {
         if (alliance == null) {
             alliance = ALLIANCE.BLUE;

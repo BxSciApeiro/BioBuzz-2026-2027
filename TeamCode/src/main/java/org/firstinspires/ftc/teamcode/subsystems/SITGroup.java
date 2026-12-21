@@ -13,19 +13,18 @@ import static org.firstinspires.ftc.teamcode.pedro.Constants.stationaryXTarget;
 import static org.firstinspires.ftc.teamcode.pedro.Constants.stationaryYTarget;
 import static org.firstinspires.ftc.teamcode.pedro.Constants.xTarget;
 import static org.firstinspires.ftc.teamcode.pedro.Constants.yTarget;
-import static org.firstinspires.ftc.teamcode.robot.asstate;
-import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.aShooterTarget;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingAShoot;
-import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingPShoot;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.theoreticalATarget;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.theoreticalPTarget;
 
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
+import org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant;
 
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -191,10 +190,10 @@ public class SITGroup implements Mechanism {
 //    }
 
     public void changePTarget(double changeamt) {
-        changingPShoot = changingPShoot + changeamt;
+        theoreticalPTarget += changeamt;
     }
     public void changeATarget(double changeamt) {
-        changingAShoot = changingAShoot + changeamt;
+        theoreticalATarget += changeamt;
     }
 
     @Override
@@ -211,53 +210,25 @@ public class SITGroup implements Mechanism {
 
         // Switch for psstate: If primed, make the static variable target the interpolated rpm
         // if not, turn off shooter (make target 0)
-        switch (psstate) {
-            case PRIMEDP:
-                // if u try the turn off make sure u do this :
-                pshooter.setKp(pollenP);
-                pshooter.setKd(pollenD);
-                pshooter.setKv(pollenkV);
-                pShooterTarget = changingPShoot;
-                break;
-            case UNPRIMED:
-                // if u want to try off:
-                 pShooterTarget = 0;
-                 pshooter.setKp(0);
-                 pshooter.setKv(0);
-                break;
-        }
+        pshooter.updatePID(pshooter.getBallType());
 
         // Switch for asstate: If primed for nectar, make static variable based on ashooter interpolation
         // If primed for pollen, use the pshooter interpolation.
         // If unprimed, set to 0 (off)
 
-        switch (asstate) {
-            case PRIMEDN:
-//
-                break;
-            case PRIMEDP:
+        ashooter.updatePID(ashooter.getBallType());
 
-                ashooter.setKp(pollenP);
-                ashooter.setKd(pollenD);
-                ashooter.setKv(pollenkV);
-                aShooterTarget = changingAShoot;
-                break;
-            case UNPRIMED:
-                aShooterTarget = 0;
-                // similarly if u want to try off:
-                ashooter.setKv(0);
-                ashooter.setKp(0);
-                ashooter.setKd(0);
-
-                break;
-        }
-
-
+        /////////////////////////////AHMAD OVER HERE
 
         // Create a boolean primed that describes when the robot is primed.
         // This is true when either psstate or asstate (or both) are primed.
-        boolean primed  = psstate == robot.PSSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDN;
 
+        ////- Ahmad I had to cut yur original code of ->
+        //boolean primed  = psstate == robot.PSSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDN;
+        //To the following statements cz it was ezier for me ig
+        boolean asstate = ashooter.getBallType() == shooterConstant.ballType.POLLEN || ashooter.getBallType() == shooterConstant.ballType.NECTAR;
+        boolean psstate = pshooter.getBallType() == shooterConstant.ballType.POLLEN;
+        boolean primed = asstate || psstate;
 
         // Requires data from interpolation to work
         // Essentially, we get the distance to the goal, then pass that into interpolateRPM
