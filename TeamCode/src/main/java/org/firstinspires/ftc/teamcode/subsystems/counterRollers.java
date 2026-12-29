@@ -14,7 +14,7 @@ public class counterRollers implements Mechanism {
     }
 
     public Command moveNectarRoller() {
-        return instant(() -> nectarRo.setPower(1));
+        return instant(() -> nectarRo.setPower(-1));
     }
 
     public Command stopPollenRoller() {

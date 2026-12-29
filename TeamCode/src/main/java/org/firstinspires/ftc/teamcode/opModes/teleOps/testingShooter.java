@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.opModes.teleOps;
 
 import static com.bylazar.telemetry.PanelsTelemetry.INSTANCE;
 import static com.pedropathing.ivy.commands.Commands.instant;
+import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;

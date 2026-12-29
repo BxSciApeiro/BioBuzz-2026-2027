@@ -32,11 +32,12 @@ public class teleOp extends NextOpMode {
         gp1.b().toggleOnTrue(robot.pShooter.shoot());
         gp1.b().toggleOnFalse(robot.pShooter.stop());
 
-        gp1.y().toggleOnTrue(robot.aShooter.adjustToPollen());
-        gp1.a().toggleOnTrue(robot.aShooter.adjustToNectar());
 
-        gp1.x().toggleOnTrue(robot.aShooter.shootPShooter());
-        gp1.x().toggleOnFalse(robot.aShooter.stopAdjustShooter());
+//        gp1.y().toggleOnTrue(robot.aShooter.adjustToPollen());
+//        gp1.a().toggleOnTrue(robot.aShooter.adjustToNectar());
+//
+//        gp1.x().toggleOnTrue(robot.aShooter.shootPShooter());
+//        gp1.x().toggleOnFalse(robot.aShooter.stopAdjustShooter());
 
         gp2.dpadUp().onTrue(instant(() -> robot.SITGroup.changePTarget(100)));
         gp2.dpadDown().onTrue(instant(() -> robot.SITGroup.changePTarget(-100)));
@@ -54,6 +55,7 @@ public class teleOp extends NextOpMode {
         gp1.leftBumper().whileTrue(robot.intake.runIntake());
         gp1.leftBumper().onFalse(robot.intake.stopIntake());
         gp1.rightBumper().whileTrue((robot.intake.runBackwards()));
+        gp1.rightBumper().onFalse(robot.intake.stopIntake());
         // What if we made d-pad buttons to account for intake and roller
         //So like dpadup is rollers
         //dpad down is stop intake
@@ -63,8 +65,8 @@ public class teleOp extends NextOpMode {
         //a little more tedious
 
         ////Slapdown
-        gp1.rightBumper().toggleOnFalse(robot.slapdown.GoUp());
-        gp1.rightBumper().toggleOnTrue(robot.slapdown.GoDown());
+        gp1.square().toggleOnTrue(robot.slapdown.GoUp());
+        gp1.square().toggleOnFalse(robot.slapdown.GoDown());
 
         ////Counter Rollers
         robot.crollers.movePollenRoller();

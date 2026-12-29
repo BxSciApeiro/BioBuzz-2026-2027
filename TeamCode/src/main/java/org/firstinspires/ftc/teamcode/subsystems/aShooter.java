@@ -4,6 +4,7 @@ package org.firstinspires.ftc.teamcode.subsystems;
 import static com.pedropathing.ivy.groups.Groups.parallel;
 
 import static org.firstinspires.ftc.teamcode.robot.asstate;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.anglePerCount;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
 import static org.firstinspires.ftc.teamcode.robot.psstate;
@@ -49,10 +50,10 @@ public class aShooter implements Mechanism {
         UNKNOWN
     }
     private ballType balltype = ballType.UNKNOWN;
-    private final NextMotor adjustableShooter = new NextMotor("nectarShooter");
+    private final NextMotor adjustableShooter = new NextMotor("nectarShooter", anglePerCount);
     private final NextServo adjust = new NextServo("ServoAdjust");
 
-    private final double pollenPos = 0.3, nectarPos = 0, ThrottleNone = 0.0, setNThrottle = 0.7, setPThrottle = 0.7;
+    private final double pollenPos = 0.74, nectarPos = 0, ThrottleNone = 0.0, setNThrottle = 0.7, setPThrottle = 0.7;
 
     public void setBallType (ballType balltype) {
         switch(balltype) {
@@ -69,18 +70,13 @@ public class aShooter implements Mechanism {
         }
     }
     public Command adjustToPollen(){
-        return parallel(
-                instant(() -> setBallType(ballType.POLLEN)),
-                instant(() -> balltype = ballType.POLLEN),
-                instant(()-> adjust.setPosition(pollenPos))
-        );
+        return instant(()-> adjust.setPosition(pollenPos));
     }
     public Command adjustToNectar(){
-        return parallel(
-                instant(() -> setBallType(ballType.NECTAR)),
-                instant(() -> balltype = ballType.NECTAR),
-                instant(()-> adjust.setPosition(nectarPos))
-        );
+        return instant(()-> adjust.setPosition(nectarPos));
+    }
+    public double getPosition() {
+        return adjust.getPosition();
     }
 
     public Command shootNShooter(){

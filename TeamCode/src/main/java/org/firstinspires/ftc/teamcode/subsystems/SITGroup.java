@@ -18,6 +18,9 @@ import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.aShooterTarget;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingAShoot;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.changingPShoot;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
+import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pShooterTarget;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
@@ -236,10 +239,9 @@ public class SITGroup implements Mechanism {
 //
                 break;
             case PRIMEDP:
-
-                ashooter.setKp(pollenP);
-                ashooter.setKd(pollenD);
-                ashooter.setKv(pollenkV);
+                ashooter.setKp(nectarP);
+                ashooter.setKd(nectarD);
+                ashooter.setKv(nectarkV);
                 aShooterTarget = changingAShoot;
                 break;
             case UNPRIMED:
