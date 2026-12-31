@@ -22,6 +22,7 @@ public class redShootLeave extends NextOpMode {
     public redShootLeave(robot robot) {
         super (robot);
         this.robot = robot;
+        robot.pedro.follower().setPose(start);
     }
 
     // Copy all poses from pedro pathing vizualizer

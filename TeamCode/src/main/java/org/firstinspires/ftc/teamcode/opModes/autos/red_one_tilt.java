@@ -18,7 +18,6 @@ import org.firstinspires.ftc.teamcode.robot;
 import dev.nextftc.robot.opmode.NextAutonomous;
 import dev.nextftc.robot.opmode.NextOpMode;
 
-@Disabled //Delete this when you make your code: this is just so te template is not loaded onto the robot
 // this name is the one that will be displaced on our driver hub
 // thus make sure your name is descriptive
 @NextAutonomous(name = "Red One Tilt to Park")
@@ -31,6 +30,7 @@ public class red_one_tilt extends NextOpMode {
     public red_one_tilt(robot robot) {
         super (robot);
         this.robot = robot;
+        robot.pedro.follower().setPose(start);
     }
 
     // Copy all poses from pedro pathing vizualizer

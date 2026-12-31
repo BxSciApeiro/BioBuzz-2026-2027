@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import com.pedropathing.controllers.Controller;
+import com.pedropathing.controllers.PIDController;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.ivy.Command;
@@ -27,6 +28,8 @@ import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstan
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenkV;
 
 
+import androidx.annotation.NonNull;
+
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot;
 
@@ -37,16 +40,14 @@ import dev.nextftc.v2.pedro.PedroMechanism;
 public class SITGroup implements Mechanism {
     private final intake intake;
     private final pShooter pshooter;
-    private final transfer transfer;
 
     private final slapDown slapDown;
     private final PedroMechanism pedro;
     private final aShooter ashooter;
 
-    public SITGroup(intake intake, pShooter pshooter, aShooter ashooter, transfer transfer, slapDown slapDown, PedroMechanism pedro, CommandGamepad gamepad) {
+    public SITGroup(intake intake, pShooter pshooter, aShooter ashooter, slapDown slapDown, PedroMechanism pedro, CommandGamepad gamepad) {
         this.intake = intake;
         this.pshooter = pshooter;
-        this.transfer = transfer;
         this.slapDown = slapDown;
         this.pedro = pedro;
         this.ashooter = ashooter;
@@ -54,6 +55,7 @@ public class SITGroup implements Mechanism {
     public Command ShootSeq() {
         return sequential(
                 pshooter.shoot(),
+                ashooter.shoot(),
                 waitMs(1500),
                 intake.runIntake(),
                 waitMs(4000)
@@ -62,6 +64,7 @@ public class SITGroup implements Mechanism {
     public Command StopShoot() {
         return sequential(
                 pshooter.stop(),
+                ashooter.stopAdjustShooter(),
                 intake.stopIntake()
         );
     }
@@ -93,21 +96,18 @@ public class SITGroup implements Mechanism {
 
     public Command intakeTransferOn() {
         return parallel(
-                intake.runIntake(),
-                transfer.turnOn()
+                intake.runIntake()
         );
     }
     public Command intakeTransferBack() {
         return parallel(
-                intake.runBackwards(),
-                transfer.MoveBackwards()
+                intake.runBackwards()
         );
     }
 
     public Command intakeTransferOff() {
         return parallel(
-                intake.stopIntake(),
-                transfer.turnOff()
+                intake.stopIntake()
         );
     }
 
@@ -117,7 +117,7 @@ public class SITGroup implements Mechanism {
      * @param yDiff difference in y to goal
      * @return angle to turn to (atan2 of the y and x diff)
      */
-    public double autoAlign(double xDiff, double yDiff){
+    public double autoAlign(double xDiff, double yDiff) {
         double radians = Math.atan2(yDiff, xDiff);
         return radians;
     }
@@ -126,8 +126,8 @@ public class SITGroup implements Mechanism {
     /**
      * Sets the hive coordinate target (run in periodic)
      * @param alliance alliance color the robot is in (required to know which hive)
-     * @param y y coordinate of current robot (required to know which side of hive)
-     * @param  \time of flight at the current position
+     * @param y        y coordinate of current robot (required to know which side of hive)
+     * @param \time    of flight at the current position
      */
 
     public void setGoal(double y, robot.ALLIANCE alliance) {
@@ -150,17 +150,19 @@ public class SITGroup implements Mechanism {
         }
     }
     public double getStationaryXDiff() {
-        return pedro.follower().pose().x()-stationaryXTarget;
+        return pedro.follower().pose().x() - stationaryXTarget;
     }
+
     public double getStationaryYDiff() {
-        return pedro.follower().pose().y()-stationaryYTarget;
+        return pedro.follower().pose().y() - stationaryYTarget;
     }
+
     public double getXDiff() {
-        return pedro.follower().pose().x()-xTarget; //May need to change to pass in a double instead
+            return xTarget - pedro.follower().pose().x(); //May need to change to pass in a double instead
     }
 
     public double getYDiff() {
-        return pedro.follower().pose().y()-yTarget;
+        return yTarget - pedro.follower().pose().y();
     }
 
     /**
@@ -171,31 +173,21 @@ public class SITGroup implements Mechanism {
         DrivePowers drivePower = new DrivePowers(-robot.getGamepad().leftStickY().getValue(), robot.getGamepad().leftStickX().getValue(), robot.getGamepad().rightStickX().getValue());
         ManualDrive.headingLock(
                 pedro.follower(),
-                (Controller) Constants.foresightConfig.headingFeedback,
+                new PIDController(5.813039057394961, 0, 0),
                 drivePower,
                 autoAlign(getXDiff(), getYDiff())
         );
-        robot.getGamepad().leftTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferOn());
-        robot.getGamepad().rightTrigger().isBetween(0.70, 1).toggleOnTrue(intakeTransferBack());
-        robot.getGamepad().leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
-        robot.getGamepad().rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intakeTransferOff());
     }
-//    /**
-//     * Unprimes by turning shooters off, unaligning to the goal, and making triggers just the intake
-//     */
-//    public void unPrime() {
-//        DrivePowers drivePower = new DrivePowers(-gamepad.leftStickY().getValue(), gamepad.leftStickX().getValue(), gamepad.rightStickX().getValue());
-//        pedro.follower().manual(drivePower);
-//        gamepad.leftTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runIntake());
-//        gamepad.rightTrigger().isBetween(0.70, 1).toggleOnTrue(intake.runBackwards());
-//        gamepad.leftTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
-//        gamepad.rightTrigger().isBetween(0.0, 0.69).toggleOnTrue(intake.stopIntake());
-//
-//    }
+    /**
+     * Unprimes by turning shooters off, unaligning to the goal, and making triggers just the intake
+     */
+    public void unPrime() {
+    }
 
     public void changePTarget(double changeamt) {
         changingPShoot = changingPShoot + changeamt;
     }
+
     public void changeATarget(double changeamt) {
         changingAShoot = changingAShoot + changeamt;
     }
@@ -224,9 +216,9 @@ public class SITGroup implements Mechanism {
                 break;
             case UNPRIMED:
                 // if u want to try off:
-                 pShooterTarget = 0;
-                 pshooter.setKp(0);
-                 pshooter.setKv(0);
+                pShooterTarget = 0;
+                pshooter.setKp(0);
+                pshooter.setKv(0);
                 break;
         }
 
@@ -258,8 +250,6 @@ public class SITGroup implements Mechanism {
 
         // Create a boolean primed that describes when the robot is primed.
         // This is true when either psstate or asstate (or both) are primed.
-        boolean primed  = psstate == robot.PSSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDP || asstate == robot.ASSTATE.PRIMEDN;
-
 
         // Requires data from interpolation to work
         // Essentially, we get the distance to the goal, then pass that into interpolateRPM

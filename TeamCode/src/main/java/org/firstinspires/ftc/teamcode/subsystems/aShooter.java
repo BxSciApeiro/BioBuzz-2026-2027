@@ -1,13 +1,10 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
 
-import static com.pedropathing.ivy.groups.Groups.parallel;
-
 import static org.firstinspires.ftc.teamcode.robot.asstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.anglePerCount;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarP;
-import static org.firstinspires.ftc.teamcode.robot.psstate;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.nectarkV;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenD;
 import static org.firstinspires.ftc.teamcode.subsystems.Constants.shooterConstant.pollenP;
@@ -53,7 +50,7 @@ public class aShooter implements Mechanism {
     private final NextMotor adjustableShooter = new NextMotor("nectarShooter", anglePerCount);
     private final NextServo adjust = new NextServo("ServoAdjust");
 
-    private final double pollenPos = 0.74, nectarPos = 0, ThrottleNone = 0.0, setNThrottle = 0.7, setPThrottle = 0.7;
+    private final double pollenPos = 0.68, nectarPos = 0, ThrottleNone = 0.0, setNThrottle = 0.7, setPThrottle = 0.7;
 
     public void setBallType (ballType balltype) {
         switch(balltype) {
@@ -79,10 +76,7 @@ public class aShooter implements Mechanism {
         return adjust.getPosition();
     }
 
-    public Command shootNShooter(){
-        return instant(()-> asstate = robot.ASSTATE.PRIMEDN);
-    }
-    public Command shootPShooter(){
+    public Command shoot(){
         return instant(()-> asstate = robot.ASSTATE.PRIMEDP);
     }
     public Command stopAdjustShooter(){
@@ -112,6 +106,11 @@ public class aShooter implements Mechanism {
     @Override
     public void periodic() {
         adjustableShooter.update();
+    }
+
+    @Override
+    public Command getDefaultCommand() {
+        return stopAdjustShooter();
     }
 
 }

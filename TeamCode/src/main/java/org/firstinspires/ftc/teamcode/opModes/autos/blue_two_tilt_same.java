@@ -30,6 +30,7 @@ public class blue_two_tilt_same extends NextOpMode {
     public blue_two_tilt_same(robot robot) {
         super (robot);
         this.robot = robot;
+        robot.pedro.follower().setPose(start);
     }
 
     // Copy all poses from pedro pathing vizualizer

@@ -7,14 +7,11 @@ import org.firstinspires.ftc.teamcode.subsystems.aShooter;
 import org.firstinspires.ftc.teamcode.subsystems.colorSensor;
 import org.firstinspires.ftc.teamcode.subsystems.counterRollers;
 import org.firstinspires.ftc.teamcode.subsystems.intake;
-import org.firstinspires.ftc.teamcode.subsystems.limeLightPlsWork;
 import org.firstinspires.ftc.teamcode.subsystems.pShooter;
 import org.firstinspires.ftc.teamcode.subsystems.slapDown;
-import org.firstinspires.ftc.teamcode.subsystems.transfer;
 
 import java.util.Set;
 
-import dev.nextftc.hardware.webcams.NextLimelight;
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
 import dev.nextftc.robot.triggers.CommandGamepad;
@@ -25,7 +22,6 @@ public class robot implements NextRobot {
     public slapDown slapdown = new slapDown();
     public pShooter pShooter = new pShooter();
     public intake intake = new intake();
-    public transfer transfer = new transfer();
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public aShooter aShooter = new aShooter();
     public static CommandGamepad gamepad;
@@ -42,7 +38,7 @@ public class robot implements NextRobot {
         return gamepad;
     }
 
-    public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, transfer, slapdown, pedro, gamepad);
+    public SITGroup SITGroup = new SITGroup(intake, pShooter, aShooter, slapdown, pedro, gamepad);
 
     public COLORGroup COLORGroup = new COLORGroup(colorSensor, aShooter);
     /**
@@ -78,7 +74,7 @@ public class robot implements NextRobot {
 
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pShooter, aShooter, intake, transfer, slapdown, pedro, SITGroup, crollers, COLORGroup);
+        return Set.of(pShooter, aShooter, intake, slapdown, pedro, SITGroup, crollers, COLORGroup);
     }
 
     @Override

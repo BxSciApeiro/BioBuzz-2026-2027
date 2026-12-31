@@ -23,4 +23,6 @@ public class shooterConstant {
     public static double nectarTarget;
     public static double changingPShoot = 6500;
     public static double changingAShoot = -7000;
+    public static double headingP = 1.1;
+    public static double headingD= 1.1;
 }

@@ -24,6 +24,7 @@ public class blueShootLeave extends NextOpMode {
     public blueShootLeave(robot robot) {
         super (robot);
         this.robot = robot;
+        robot.pedro.follower().setPose(start);
     }
 
     // Copy all poses from pedro pathing vizualizer

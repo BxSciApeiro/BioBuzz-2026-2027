@@ -104,4 +104,9 @@ public class pShooter implements Mechanism {
             return TOFInterpolator.get(distance);
         }    }
 
+    @Override
+    public Command getDefaultCommand() {
+        return stop();
+    }
+
 }

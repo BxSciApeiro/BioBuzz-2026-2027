@@ -42,4 +42,9 @@ public class slapDown implements Mechanism {
     public Command TestGoDown(double pos) {
         return instant(() -> slapDown.setPosition(pos));
     }
+
+    @Override
+    public Command getDefaultCommand() {
+        return GoUp();
+    }
 }

@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems;
 
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import com.pedropathing.ivy.Command;
 
 import dev.nextftc.hardware.actuators.NextCRServo;
@@ -22,5 +24,13 @@ public class counterRollers implements Mechanism {
     }
     public Command stopNectarRoller() {
         return instant(() -> nectarRo.setPower(0));
+    }
+
+    @Override
+    public Command getDefaultCommand() {
+        return sequential(
+                stopNectarRoller(),
+                stopPollenRoller()
+        );
     }
 }
